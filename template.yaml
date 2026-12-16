@@ -17,11 +17,11 @@ Resources:
         - Version: '2012-10-17'
           Statement:
             - Effect: Allow
-              Action:
-                - 'cloudfront:CreateInvalidation'
-                - 'cloudfront:Get*'
-                - 'cloudfront:ListDistributions'
+              Action: 'cloudfront:ListDistributions'
               Resource: '*'
+            - Effect: Allow
+              Action: 'cloudfront:CreateInvalidation'
+              Resource: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/*'
 
 Outputs:
   InvalidatorFunctionName:
